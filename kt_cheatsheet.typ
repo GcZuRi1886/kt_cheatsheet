@@ -65,41 +65,41 @@
 - Layer 1+2 im TCP/IP: "Network Access" / "Network Interface"
 - IP = verbindungsloser Network-Layer-Dienst
 
-== Verbindungsorientiert vs. Verbindungslos (Layer 3)
-
-*Verbindungsorientiert (z.B. MPLS):*
-- Verbindungsaufbau/abbau nötig (SVC) oder fest (PVC)
-- Pakete tragen Verbindungsnummer (Label), kein Routing pro Paket
-- Reihenfolge garantiert, Bandbreite reservierbar
-
-*Verbindungslos (z.B. IP/Datagramm):*
-- Jedes Paket trägt volle Zieladresse, unabhängiges Routing
-- Reihenfolge nicht garantiert, kein Verbindungsaufwand
-- Dynamisch bei Ausfall anderer Routen
-
 = Übertragungsmedien
 
 == Signaldämpfung und Formeln
-- Lichtgeschwindigkeit im Medium (Ausbreitungsgeschwindigkeit):
-  
-  $c_"Med" approx 2/3 c_0 = 200 000 "km/s"$
-
-- Dämpfung (Leistung): $a ["dB"] = 10 log(P_1/P_2)$
-- Dämpfung (Spannung): $a ["dB"] = 20 log(U_1/U_2)$
-- Leistung: $P ["dBm"] = 10 log(P ["mW"])$
-- Dämpfungsbudgets: $a ["dB"] = P_"Sendeleistung" ["dBm"] - P_"Empfangsleistung" ["dBm"]$
-- 6 dB #sym.eq.est Faktor 4 in Leistung / Faktor 2 in Spannung
+#table(
+  columns: (auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Bezeichnung*], [*Formel*], [*Bemerkung*],
+  [Ausbreitungsgeschwindig-keit], [$c_"Med" approx 2/3 c_0$], [200 000 km/s],
+  [Dämpfung (Leistung)], [$a ["dB"] = 10 log(P_1/P_2)$], [–],
+  [Dämpfung (Spannung)], [$a ["dB"] = 20 log(U_1/U_2)$], [–],
+  [Pegelangabe], [$P ["dBm"] = 10 log(P ["mW"])$], [–],
+  [Dämpfungsbudget], [$a ["dB"] = P_"Send." ["dBm"] - P_"Empf." ["dBm"]$], [–],
+  [Snellius'sches Gesetz], [$n_1 sin(theta_1) = n_2 sin(theta_2)$], [Totalreflexion bei $theta_1 > arcsin(n_2/n_1)$],
+  [6 dB], [–], [Faktor 4 Leistung / Faktor 2 Spannung],
+)
 - Dämpfungsbelag: dB/100 m oder dB/km (steigt mit Frequenz)
 - Skin-Effekt: Wechselstrom dringt nur in oberste Schicht ein #sym.arrow.r effektiver Querschnitt sinkt #sym.arrow.r Dämpfung steigt mit Frequenz
 - Dispersion: unterschiedliche Laufzeiten für verschiedene Frequenzen #sym.arrow.r Signalverzerrung, begrenzt Bandbreite 
 
-== Kabelkategorien (Twisted Pair)
-- *CAT 5:* 100 MHz, bis 1000 Mbit/s, max. 100 m
-- *CAT 6:* 250 MHz, Gigabit Ethernet
-- *CAT 7:* 600 MHz, 10 GbE, S/FTP (Einzel- + Gesamtschirm)
-- *CAT 8:* 2000 MHz, max. 30 m, Rechenzentren
-
 #colbreak()
+
+== Kabelkategorien (Twisted Pair)
+#table(
+  columns: (auto, auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Kategorie*], [*Bandbreite*], [*Max. Bitrate*], [*Max. Distanz*], [*Schirmung*],
+  [CAT 5],  [100 MHz],  [1 Gbit/s],   [100 m], [U/UTP],
+  [CAT 5e], [100 MHz],  [1 Gbit/s],   [100 m], [U/UTP, F/UTP],
+  [CAT 6],  [250 MHz],  [1 Gbit/s],   [100 m], [U/UTP, F/UTP],
+  [CAT 6A], [500 MHz],  [10 Gbit/s],  [100 m], [F/UTP, S/FTP],
+  [CAT 7],  [600 MHz],  [10 Gbit/s],  [100 m], [S/FTP],
+  [CAT 8],  [2000 MHz], [40 Gbit/s],  [30 m],  [S/FTP],
+)
 
 == Twisted Pair (Funktionsprinzip)
 - Differenzieller Empfänger eliminiert kapazitiv eingekoppelte Störungen (Gleichtakt)
@@ -107,6 +107,8 @@
 - STP: Schirm leitet kapazitive Störungen ab (muss geerdet sein)
 
 === Schirmbezeichnung: xx/yTP
+- *Folienschirm:* gegen hochfrequente Störungen, gut für kurze Distanzen
+- *Geflechtschirm:* gegen niederfrequente Störungen, gut für lange Distanzen
 #table(
   columns: (auto, auto, auto),
   inset: 3pt,
@@ -127,13 +129,13 @@
   inset: 3pt,
   stroke: 0.5pt,
   [*Typ*], [*Impedanz*], [*Verwendung*], [*Ethernet*],
-  [RG-8], [50 Ω], [Thick Ethernet], [10BASE5],
-  [RG-58], [50 Ω], [Thin Ethernet], [10BASE2],
-  [RG-59], [75 Ω], [TV / CATV], [–],
-  [RG-6], [75 Ω], [TV / CATV (breitband)], [–],
+  [RG-8], [50 #sym.Omega], [Thick Ethernet], [10BASE5],
+  [RG-58], [50 #sym.Omega], [Thin Ethernet], [10BASE2],
+  [RG-59], [75 #sym.Omega], [TV / CATV], [–],
+  [RG-6], [75 #sym.Omega], [TV / CATV (breitband)], [–],
 )
 - Aufbau: Innenleiter – Dielektrikum – Aussenleiter (Schirm) – Mantel
-- 50 Ω: Datenübertragung; 75 Ω: Video/HF-Verteilung
+- 50 #sym.Omega : Datenübertragung; 75 #sym.Omega : Video/HF-Verteilung
 
 == Lichtwellenleiter
 - Singlemode: kleiner Kerndurchmesser (~9 #sym.mu m), lange Distanzen (km-Bereich)
@@ -143,13 +145,15 @@
   inset: 3pt,
   stroke: 0.5pt,
   [*Typ*], [*Kern*], [*Klasse*], [*Bandbreite*],
-  [OM1], [62.5 #sym.mu m], [MM], [200 MHz·km],
-  [OM2], [50 #sym.mu m], [MM], [500 MHz·km],
-  [OM3], [50 #sym.mu m], [MM], [2000 MHz·km],
-  [OM4], [50 #sym.mu m], [MM], [4700 MHz·km],
-  [OS1/OS2], [9 #sym.mu m], [SM], [unbegrenzt],
+  [OM1], [62.5 #sym.mu m], [MM], [200 MHz #sym.dot.c km],
+  [OM2], [50 #sym.mu m],   [MM], [500 MHz #sym.dot.c km],
+  [OM3], [50 #sym.mu m],   [MM], [2000 MHz #sym.dot.c km],
+  [OM4], [50 #sym.mu m],   [MM], [4700 MHz #sym.dot.c km],
+  [OS1], [9 #sym.mu m],    [SM], [–],
+  [OS2], [9 #sym.mu m],    [SM], [–],
 )
-- Dämpfung: 0.2–0.5 dB/km (SM), 1–3 dB/km (MM)
+- Max. Distanzen je Protokoll: siehe Ethernet-Varianten
+- Dämpfung: 0.2–0.4 dB/km (OS2/SM), 0.5–1 dB/km (OS1/SM), 2–3 dB/km (MM)
 - Dispersion: 10–20 ps/nm/km (SM), 100–200 ps/nm/km (MM)
 - Gradientenfasern: Kerndurchmesser variiert, reduziert Modendispersion
 - Stufenfasern: konstanter Kerndurchmesser, höhere Modendispersion
@@ -159,8 +163,10 @@
 = Physical Layer
 
 == Übertragungsverfahren
+#text(size: 7.5pt)[
 - *Asynchron:* Start-/Stopbit, kein Takt auf Leitung, Pause zwischen Frames möglich
 - *Synchron:* kontinuierlicher Bitstrom, Takt in Daten eingebettet (Leitungscode)
+]
 
 == Protokolle definieren:
 - Mechanische Eigenschaften (Stecker, Pinbelegung)
@@ -173,44 +179,30 @@
 - Taktrückgewinnung (regelmässige Übergänge)
 - Effiziente Bandbreitennutzung
 
-=== AMI (Alternate Mark Inversion)
-- 0 #sym.arrow.r 0V, 1 #sym.arrow.r abwechselnd U+ / U#sym.minus  (ternär)
-- Gleichspannungsfrei, aber lange Nullfolgen #sym.arrow.r keine Taktrückgewinnung
-
-=== HDB3 (High Density Bipolar 3)
-- AMI + Ersatz von 4 Nullen durch 000V- oder B00V-Sequenz
-- V-Bit = Regelverletzung (gleiche Polarität wie letzter Impuls)
-- B00V wenn gerade Anzahl Einsen seit letzter Verletzung (Gleichspannungsfreiheit)
-
-=== Manchester
-- 0 #sym.arrow.r U+ / 1 #sym.arrow.r U#sym.minus  (bipolar)
-- Übergang in der Mitte jedes Bits (Taktrückgewinnung), aber doppelte Bandbreite nötig
-
-=== NRZ (Non-Return to Zero)
-- 0 #sym.arrow.r 0V, 1 #sym.arrow.r U+ (unipolar) oder 0 #sym.arrow.r U#sym.minus, 1 #sym.arrow.r U+ (bipolar)
-- Effizient, aber keine Taktrückgewinnung, lange Gleichspannungsphasen möglich
-
-=== NRZI (Non-Return to Zero Inverted)
-- 0 #sym.arrow.r kein Übergang, 1 #sym.arrow.r Übergang
-- Bessere Taktrückgewinnung als NRZ, aber immer noch Gleichspannungsphasen möglich
-
-=== MLT-3 (Multi-Level Transmit 3)
-- 3 Pegel: +1, 0, −1; Sequenz: +1 #sym.arrow.r 0 #sym.arrow.r −1 #sym.arrow.r 0 #sym.arrow.r +1 ...
-- 0 #sym.arrow.r kein Pegelwechsel, 1 #sym.arrow.r nächster Pegel in Sequenz
-- Geringere Bandbreite als NRZ/NRZI (max. Übergangsfrequenz = f_s/4), aber keine Gleichspannungsfreiheit garantiert
-- Verwendet in 100BASE-TX (zusammen mit 4B5B-Kodierung für Taktrückgewinnung)
-
-=== PAM-5 (Pulse Amplitude Modulation)
-- 5 Pegel: 0, #sym.plus.minus 1, #sym.plus.minus 2 (5-stufig)
-- Verwendet in 1000BASE-T (Gigabit Ethernet über Twisted Pair)
-- ld(5) ≈ 2.32 Bit/Symbol theoretisch möglich, effektiv nur 2 Bit/Symbol genutzt (Overhead für Fehlerkorrektur)
+#table(
+  columns: (auto, auto, auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Code*], [*Pegel*], [*Kodierung*], [*DC-frei*], [*Taktrück-\ gewinnung*], [*Verwendung*],
+  [NRZ],      [2], [0 #sym.arrow.r 0V, 1 #sym.arrow.r U+],                          [nein], [nein],    [allgemein],
+  [NRZI],     [2], [0 #sym.arrow.r kein Übergang, 1 #sym.arrow.r Übergang],          [nein], [bedingt], [100BASE-FX, USB],
+  [Manchester],[2], [Übergang Mitte: 0 #sym.arrow.r U + #sym.arrow.r U #sym.minus, 1 #sym.arrow.r U #sym.minus #sym.arrow.r U +], [ja], [ja (2 #sym.times BW)], [10BASE-T/2/5],
+  [AMI],      [3], [0 #sym.arrow.r 0V, 1 #sym.arrow.r abwechseln d U+/U #sym.minus],  [ja],   [nein\*],  [ISDN, T1/E1],
+  [HDB3],     [3], [AMI + 4 #sym.times Null #sym.arrow.r 000V/B00V], [ja],   [ja],      [E1/E3],
+  [MLT-3],    [3], [0 #sym.arrow.r kein Wechsel, 1 #sym.arrow.r nächster Pegel],    [nein], [bedingt], [100BASE-TX],
+  [4B5B],     [–], [4 Bit #sym.arrow.r 5-Bit-Code (80% eff.)], [–], [ja],   [100BASE-TX, FDDI],
+  [8B10B],    [–], [8 Bit #sym.arrow.r 10-Bit-Code (80% eff.)], [ja], [ja],  [1000BASE-SX/LX],
+  [64B66B],   [–], [64 Bit #sym.arrow.r 66-Bit-Code (97% eff.)], [ja], [ja], [10/40/100G Ethernet],
+  [PAM-M],    [M], [M Amplitudenstufen; ld(M) Bit/Symbol],  [ja],   [ja],      [PAM-5: 1000BASE-T;\ PAM-4: 25/50G-Ethernet],
+)
+- \*AMI: lange Nullfolgen unterbrechen Taktrückgewinnung #sym.arrow.r HDB3 als Erweiterung
+- HDB3: V-Bit = Regelverletzung (gleiche Polarität wie letzter Impuls); B00V wenn gerade Anzahl Einsen seit letzter Verletzung
 
 == Symbolrate und Kapazität
 - $M = 2^n$ (n = Bits/Symbol, M = Anzahl Symbole)
 - *Nyquist Rate (Symbolrate):* $f_s <= 2B$ [Baud], $B$ = Bandbreite in Hz
 - *Hartley (Bitrate):* $R ["bit/s"] <= 2B ["Hz"] dot "ld"(M) = 2B dot "ld"(1 + A/Delta V)$, $A$ [V] = Amplitude, $Delta V$ [V] = Rauschspannung
 - *Shannon-Hartley (Kanalkapazität):* $C ["bit/s"] = B ["Hz"] dot "ld"(1 + S/N)$, $S/N = 10^("SNR"/10)$, $"SNR"$ = Signal-Rausch-Verhältnis in dB
-- Symbolrate #sym.eq.not Bitrate; $R ["bit/s"] = f_s ["Baud"] dot "ld"(M)$
 
 #colbreak()
 
@@ -223,8 +215,10 @@
 - Frame: Header (Länge) + Daten + Prüfbits (am Ende)
 
 === Synchron
-- Kontinuierlicher Bitstrom, Flag = 01111110 als Start/Ende
-- *Bitstopfen:* Sender fügt nach 5 aufeinanderfolgenden 1en eine 0 ein; Empfänger entfernt sie
+- Kontinuierlicher Bitstrom, Flag = `01111110` (0x7E) als Start/Ende-Delimiter
+- Flag enthält genau 6 aufeinanderfolgende Einsen #sym.arrow.r kommt in Nutzdaten nie natürlich vor (nach Bitstopfen)
+- *Bitstopfen (Bit Stuffing):* Sender fügt nach 5 aufeinanderfolgenden 1en automatisch eine 0 ein; Empfänger entfernt sie #sym.arrow.r Flag bleibt eindeutig erkennbar
+- Idle: Sender sendet kontinuierlich Flags zwischen Frames (kein Taktunterbruch)
 
 == Frame-Länge
 
@@ -272,6 +266,8 @@
 - Fehler erkannt, wenn Fehlerpolynom nicht durch Generatorpolynom teilbar ist
 - Gute Generatorpolynome erkennen alle Fehler bis zur Hamming-Distanz des Codes
 
+#colbreak()
+
 == ARQ (Backward Error Correction)
 - Empfänger sendet Quittung (ACK) bei korrektem Frame
 - Kein ACK #sym.arrow.r Timeout #sym.arrow.r Sender wiederholt Frame (Stop-and-Wait)
@@ -298,7 +294,20 @@
 - *Systematischer Code:* Nutzdaten unverändert im Codewort (z.B. Parity, CRC, Hamming-Code)
 - *Nicht-systematischer Code:* Nutzdaten werden transformiert, nicht direkt erkennbar im Codewort
 
-#colbreak()
+= Network Layer
+
+== Verbindungsorientiert vs. Verbindungslos
+#table(
+  columns: (auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Eigenschaft*], [*Verbindungsorientiert (MPLS)*], [*Verbindungslos (IP)*],
+  [Aufbau], [nötig (SVC) oder fest (PVC)], [keiner],
+  [Adressierung], [Verbindungsnummer (Label)], [volle Zieladresse pro Paket],
+  [Reihenfolge], [garantiert], [nicht garantiert],
+  [Bandbreite], [reservierbar], [nicht reservierbar],
+  [Ausfall], [Verbindung bricht ab], [dynamisches Rerouting möglich],
+)
 
 = LAN und Switched LAN
 
@@ -320,6 +329,8 @@
 - Minimale Frame-Grösse abhängig von Kollisionsdomäne und Bitrate
 - *IEEE 802.3* definiert Ethernet-Standards
 
+#colbreak()
+
 == Ethernet Frame
 #table(
   columns: (auto, auto),
@@ -333,8 +344,8 @@
   [Length/Type], [2 Byte],
   [Data/PAD], [46–1500 Byte],
   [FCS (CRC)], [4 Byte],
-  [IFG], [12 Byte Pause],
 )
+- *IFG (Inter-Frame Gap):* 12 Byte Pause zwischen Frames (kein Teil des Frames)
 === Length/Type-Feld (2 Byte)
 - Wert $<= 1500$ (0x05DC): *Length* #sym.arrow.r IEEE 802.3 Frame, gibt Nutzdatenlänge an
 - Wert $>= 1536$ (0x0600): *EtherType* #sym.arrow.r Ethernet II Frame, gibt Protokoll an
@@ -363,7 +374,7 @@
   [*Feld*], [*Ethernet II (DIX)*], [*IEEE 802.3*],
   [Preamble + SFD], [8 Byte], [8 Byte],
   [Dst + Src MAC], [12 Byte], [12 Byte],
-  [Length/Type], [EtherType (≥0x0600)], [Length (≤1500)],
+  [Length/Type], [EtherType (#sym.gt.eq 0x0600)], [Length (#sym.lt.eq 1500)],
   [LLC-Header], [–], [3 Byte (DSAP+SSAP+Ctrl)],
   [SNAP (optional)], [–], [5 Byte (OUI+Type)],
   [Daten], [46–1500 Byte], [43–1497 Byte],
@@ -401,7 +412,7 @@
 - Pfadkosten: abhängig von Link-Geschwindigkeit (z.B. 100 Mbit/s = 19, 1 Gbit/s = 4)
 - Port Typen:
   - Root Port: kürzester Pfad zur Root-Bridge
-  - Designated Port: kürzester Pfad zu Segment (kann Root Port sein)
+  - Designated Port: kürzester Pfad zu Segment (Root-Bridge: alle Ports Designated)
   - Discarding Port: alle anderen Ports, keine Weiterleitung
 - Port States:
   - Blocking/Discarding: kein Datenverkehr, nur BPDUs
@@ -417,17 +428,28 @@
   inset: 3pt,
   stroke: 0.5pt,
   [*Bezeichnung*], [*Medium*], [*Max. Distanz*], [*Leitungscode*],
-  [10BASE5], [Koax 50Ω], [500 m], [Manchester],
-  [10BASE2], [Koax 50Ω], [185 m], [Manchester],
+  [10BASE5], [Koax 50 #sym.Omega], [500 m], [Manchester],
+  [10BASE2], [Koax 50 #sym.Omega], [185 m], [Manchester],
   [10BASE-T], [2 Paar UTP Cat.3], [100 m], [Manchester],
   [100BASE-TX], [2 Paar UTP Cat.5], [100 m], [MLT-3],
   [100BASE-FX], [2 MMF], [2000 m (VD)], [NRZI],
   [1000BASE-T], [4 Paar UTP Cat.5], [100 m], [PAM-5],
+  [1000BASE-SX], [OM1 MMF], [275 m], [NRZ 8B10B],
+  [1000BASE-SX], [OM2–OM4 MMF], [550 m], [NRZ 8B10B],
+  [1000BASE-LX], [OS1/OS2 SMF], [10 km], [NRZ 8B10B],
+  [10GBASE-SR], [OM1 MMF], [33 m], [64B66B],
+  [10GBASE-SR], [OM2 MMF], [82 m], [64B66B],
+  [10GBASE-SR], [OM3 MMF], [300 m], [64B66B],
+  [10GBASE-SR], [OM4 MMF], [400 m], [64B66B],
+  [10GBASE-LR], [OS1/OS2 SMF], [10 km], [64B66B],
+  [10GBASE-ER], [OS2 SMF], [40 km], [64B66B],
 )
 - *MTU:* 1500 Byte für alle Ethernet-Varianten (IEEE 802.3, Data-Link-Schicht, unabhängig von Geschwindigkeit/Medium)
 - *Jumbo Frames:* optionale Erweiterung auf bis zu 9000 Byte; muss auf allen Geräten im Pfad aktiviert sein (nicht standardisiert)
 - Autonegotiation: Fast-Link Pulses (FLP) für Geschwindigkeit + Duplex
 - MDI/MDI-X: Kreuzung intern im Switch; moderne Geräte auto-crossover
+
+#colbreak()
 
 = Internet Protokolle
 
@@ -438,11 +460,20 @@
 - CIDR-Notation: /Präfixlänge (z.B. /24 #sym.eq.est 255.255.255.0)
 - Netzadresse: Interface-Teil = 0 (AND mit Maske)
 - Broadcast: Interface-Teil = 1 (OR mit invertierter Maske)
-- Private Adressen (RFC 1918):
-  - 10.0.0.0/8 (Klasse A)
-  - 172.16.0.0–172.31.0.0/16 (Klasse B)
-  - 192.168.0.0–192.168.255.0/24 (Klasse C)
-- Loopback: 127.x.x.x (kein Netzzugang)
+#table(
+  columns: (auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Bereich*], [*Bezeichnung*], [*Zweck*],
+  [10.0.0.0/8], [Private (Kl. A)], [RFC 1918, nicht im Internet routbar],
+  [172.16.0.0/12], [Private (Kl. B)], [RFC 1918 (172.16–172.31.x.x)],
+  [192.168.0.0/16], [Private (Kl. C)], [RFC 1918],
+  [127.0.0.0/8], [Loopback], [lokale Kommunikation (127.0.0.1)],
+  [169.254.0.0/16], [APIPA / Link-Local], [auto-konfiguriert wenn kein DHCP],
+  [0.0.0.0/8], [Unspecified], [Quelladresse bei DHCP Discover],
+  [255.255.255.255/32], [Limited Broadcast], [Broadcast im lokalen Subnetz],
+  [100.64.0.0/10], [Shared Address Space], [Carrier-Grade NAT (RFC 6598)],
+)
 
 == Classful Routing
 #table(
@@ -476,13 +507,30 @@
   [Identification], [16], [Fragmentierungskennung],
   [Flags], [3], [Bit 0: reserviert; Bit 1: DF (Don't Fragment); Bit 2: MF (More Fragments)],
   [Fragment Offset], [13], [Position des Fragments in 8-Byte-Einheiten],
-  [TTL], [8], [Dekrementiert pro Router; bei 0 → verwerfen + ICMP Time Exceeded],
+  [TTL], [8], [Dekrementiert pro Router; bei 0 #sym.arrow.r verwerfen + ICMP Time Exceeded],
   [Protocol], [8], [1 = ICMP, 6 = TCP, 17 = UDP],
   [Header Checksum], [16], [Prüfsumme des Headers (nicht der Daten)],
   [Source IP], [32], [Quelladresse],
   [Destination IP], [32], [Zieladresse],
   [Options], [var.], [optional, wenn IHL > 5],
 )
+
+#colbreak()
+
+=== DSCP / QoS-Markierung (im ToS-Byte)
+#table(
+  columns: (auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*DSCP*], [*Name*], [*Typische Verwendung*],
+  [0], [Default (BE)], [Best Effort, normaler Traffic],
+  [8], [CS1], [Scavenger / niedrigste Priorität],
+  [46], [EF], [Expedited Forwarding (VoIP, Low Latency)],
+  [34], [AF41], [Video-Conferencing (Assured Forwarding)],
+  [48], [CS6], [Network Control (Routing-Protokolle)],
+)
+- *AF (Assured Forwarding):* AFxy: x = Klasse (1–4), y = Drop-Precedence (1–3)
+- *CS (Class Selector):* rückwärtskompatibel zu IP Precedence (3 Bit)
 
 == IP Fragmentierung
 - Fragmentierung: wenn Paket grösser als MTU des nächsten Links
@@ -497,6 +545,7 @@
 - ARP-Reply: Unicast, "IP x.x.x.x is at MAC aa:bb:cc:dd:ee:ff"
 - ARP-Cache: temporär gespeichert, wird automatisch gelöscht
 - Gratuitous ARP-Request: erkennt IP-Adresskonflikte (eigene IP anfragen)
+- *Proxy ARP:* Router antwortet auf ARP-Requests für Hosts in anderen Subnetzen mit eigener MAC #sym.arrow.r Host benötigt keine korrekte Subnetzmaske
 - RARP: umgekehrt (MAC #sym.arrow.r IP), heute durch DHCP ersetzt
 - Ablauf:
   + Host A will Host B erreichen: prüft ARP-Cache
@@ -508,19 +557,52 @@
 == ICMP (Internet Control Message Protocol)
 - Fehlermeldungen und Informationen über IP
 - Im IP-Datagramm gekapselt (Protocol = 1)
-- Wichtige Typen:
-  - Typ 0/8: Echo Reply / Echo Request (ping)
-  - Typ 3: Destination Unreachable (Code 0 = net, 1 = host, 3 = port, 4 = frag. needed)
-  - Typ 11: Time Exceeded (TTL=0 oder Reassembly-Timeout)
-  - Typ 5: Redirect
+#table(
+  columns: (auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Typ*], [*Name*], [*Beschreibung*],
+  [0 / 8], [Echo Reply / Request], [ping],
+  [3], [Destination Unreachable], [Code: 0=net, 1=host, 3=port, 4=frag. needed],
+  [5], [Redirect], [Router meldet bessere Route],
+  [11], [Time Exceeded], [TTL=0 oder Reassembly-Timeout],
+)
 - traceroute: UDP-Pakete mit steigendem TTL #sym.arrow.r Time Exceeded von jedem Router
 
+#colbreak()
+
 == Static vs. Dynamic Routing
-- Static: manuell konfiguriert, einfach, aber unflexibel bei Topologieänderungen
-- Dynamic: Routing-Protokolle (RIP, OSPF, BGP) passen Routen automatisch an
-- RIP: Distanzvektor, max. 15 Hops, alle 30s Updates, langsam konvergierend
-- OSPF: Link-State, hierarchisch, schneller konvergierend, unterstützt VLSM
-- BGP: Path-Vector, für Internet-Routing, Policy-basiert, langsam konvergierend
+#table(
+  columns: (auto, auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Protokoll*], [*Typ*], [*Metrik*], [*Konvergenz*], [*Einsatz*],
+  [Static], [–], [–], [–], [stabile, einfache Netze],
+  [RIP], [Distanzvektor], [Hops (max 15)], [langsam (30s)], [kleine LANs],
+  [OSPF], [Link-State], [Kosten (BW)], [schnell], [Enterprise, ISP],
+  [BGP], [Path-Vector], [Policy], [langsam], [Internet-Routing],
+)
+
+=== Administrative Distanz
+- Bei mehreren Routen zum gleichen Ziel: niedrigste AD gewinnt (nach Longest Match)
+#table(
+  columns: (auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Quelle*], [*AD*],
+  [Direkt verbunden], [0],
+  [Static Route], [1],
+  [OSPF], [110],
+  [RIP], [120],
+  [Unbekannt / nicht nutzbar], [255],
+)
+
+=== OSPF Details
+- *Areas:* hierarchische Gliederung; *Area 0* = Backbone; alle anderen Areas müssen an Area 0 grenzen
+- *DR / BDR:* auf Broadcast-Segmenten gewählt (höchste Priority, dann höchste Router-ID); reduziert LSA-Flooding
+- *Router-ID:* höchste Loopback-IP, sonst höchste Interface-IP (manuell konfigurierbar)
+- *LSA (Link State Advertisement):* Topologieinformationen, geflutet innerhalb der Area
+- *SPF:* Dijkstra-Algorithmus berechnet kürzeste Pfade aus LSDB
 
 == Subnetz-Rechnung
 - Präfixlänge: direkt als /n angegeben oder aus Subnetzmaske: Anzahl 1-Bits zählen (z.B. 255.255.255.192 = 26 Einsen #sym.arrow.r /26)
@@ -544,11 +626,20 @@
 - *Hosts/Subnetz:* $2^h - 2$ (−2 für Netz + Broadcast)
 - *Subnetzadresse:* IP AND Maske
 - *Broadcast:* Subnetzadr. OR NOT Maske
+
+=== VLSM (Variable Length Subnet Masking)
+#text(size: 7.4pt)[
+- Verschiedene Subnetzmasken innerhalb desselben Adressraums #sym.arrow.r effizientere Nutzung
+- Gegensatz zu Classful: dort alle Subnetze gleich groß
+- Voraussetzung: Routing-Protokoll überträgt Masken mit (OSPF, RIP v2, BGP)
+- Vorgehen: grösste Subnetze zuerst vergeben, Rest in verbleibenden Raum einpassen
+
 - *Beispiel* 192.168.10.0/26:
   + Klasse C #sym.arrow.r n = 24; s = 26 − 24 = 2; h = 32 − 26 = 6
   + Subnetze: $2^2 = 4$; Hosts/Subnetz: $2^6 - 2 = 62$
   + Schrittweite: $2^h = 64$ #sym.arrow.r Subnetze: .0, .64, .128, .192
   + Subnetz von .70: .64 (AND /26); Broadcast: .127
+]
 
 #colbreak()
 
@@ -573,7 +664,7 @@
 
 === Verbindungsabbau (4-Weg)
 + Active: FIN #sym.arrow.r Passive: ACK #sym.arrow.r Passive: FIN #sym.arrow.r Active: ACK
-- TIME-WAIT: Active wartet 2#sym.times MSL (#sym.approx 4 min) vor finalem CLOSED
+- TIME-WAIT: Active wartet 2 #sym.times MSL (#sym.approx 4 min) vor finalem CLOSED
 - Half-Closed: eine Richtung geschlossen, andere noch offen
 
 === Zuverlässigkeit / Retransmission
@@ -594,6 +685,22 @@
 - Sender sendet ein Segment, wartet auf ACK
 - Einfach, aber ineffizient bei hoher RTT oder hoher Bandbreite (Bandbreiten-Delay-Produkt > 1 Segment)
 - Effizienz: $R = "Segmentgröße" / ("Segmentgröße" + 2 dot t_"prop" dot "Bitrate")$
+
+=== TCP Congestion Control
+- effektives Fenster = min(cwnd, rwnd); *AIMD:* faire Bandbreitenaufteilung
+#table(
+  columns: (auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Ereignis*], [*cwnd*], [*ssthresh*], [*Zustand*],
+  [Start], [1 MSS], [#sym.infinity], [Slow Start],
+  [cwnd < ssthresh], [#sym.times 2 / RTT], [–], [Slow Start (exp.)],
+  [cwnd #sym.gt.eq ssthresh], [+1 MSS / RTT], [–], [Congestion Avoidance],
+  [Timeout], [1 MSS], [cwnd/2], [Slow Start],
+  [3 #sym.times dup. ACK], [ssthresh], [cwnd/2], [Congestion Avoidance],
+)
+
+#colbreak()
 
 === TCP-Header (20 Byte fix + Optionen)
 #table(
@@ -616,9 +723,15 @@
 - *Flags:* SYN = Verbindungsaufbau, ACK = Quittung, FIN = Verbindungsabbau, RST = Abbruch, PSH = sofort weiterleiten, URG = dringlich
 
 == Port-Nummern
-- 0–1023: Well Known Ports (z.B. HTTP=80, HTTPS=443, SMTP=25, DNS=53, FTP=21, SSH=22)
-- 1024–49151: User Ports
-- 49152–65535: Dynamic Ports
+#table(
+  columns: (auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Bereich*], [*Bezeichnung*], [*Beispiele*],
+  [0–1023], [Well Known Ports], [HTTP=80, HTTPS=443, SMTP=25, DNS=53, FTP=21, SSH=22],
+  [1024–49151], [User / Registered Ports], [–],
+  [49152–65535], [Dynamic / Ephemeral Ports], [–],
+)
 
 == MIME-Typen (Multipurpose Internet Mail Extensions)
 - Format: `Typ/Subtyp` (z.B. `text/html`), optional mit Parameter: `text/html; charset=utf-8`
@@ -650,6 +763,8 @@
 - Beispiel: `Man` (3 Byte) #sym.arrow.r `TWFu` (4 Zeichen)
 - Verwendung: `Content-Transfer-Encoding: base64` in E-Mail; `data:`-URLs im Browser; HTTP Basic Auth (`user:pass` base64-kodiert im `Authorization`-Header)
 
+#colbreak()
+
 === Quoted-Printable – Text mit Sonderzeichen übertragen
 - Für Text mit überwiegend ASCII-Inhalt und wenigen Sonderzeichen (z.B. Umlaute in E-Mails)
 - Druckbare ASCII-Zeichen (0x21–0x7E, ausser `=`) bleiben unverändert; Leerzeichen und Tab erlaubt
@@ -668,15 +783,30 @@
   [Quoted-Printable], [Text mit wenigen Sonderzeichen], [nur bei Sonderzeichen],
 )
 
-#colbreak()
-
 = Netzwerk-Applikationen
 
 == DNS (Domain Name System)
 - Hierarchisch: Root #sym.arrow.r TLD (.ch, .com) #sym.arrow.r Domain #sym.arrow.r Host
 - Recursive Query: Resolver fragt im Auftrag des Clients
 - Iterative Query: Client/Resolver fragt nacheinander
-- Port 53 (UDP/TCP)
+- Port 53 (UDP für Queries #sym.lt.eq 512 Byte, TCP für grosse Antworten/Zonentransfer)
+- TTL: Caching-Dauer von Einträgen beim Resolver
+
+=== DNS Resource Records
+#table(
+  columns: (auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Typ*], [*Beschreibung*],
+  [A], [IPv4-Adresse (32 Bit)],
+  [AAAA], [IPv6-Adresse (128 Bit)],
+  [CNAME], [Alias #sym.arrow.r kanonischer Name],
+  [MX], [Mail-Server der Domain (mit Priorität)],
+  [NS], [Nameserver der Domain],
+  [PTR], [Reverse-Lookup: IP #sym.arrow.r Name (in-addr.arpa)],
+  [TXT], [Freitext (SPF, DKIM, Verifikation)],
+  [SOA], [Start of Authority: primärer NS, Serial, Refresh, TTL],
+)
 
 == DHCP
 - Dynamische IP-Adresszuteilung (Weiterentwicklung von BOOTP)
@@ -688,11 +818,45 @@
 - NAPT (Port-Mapping): mehrere private Hosts über eine öffentliche Adresse
 - Problem: verhindert direkte Verbindungen von aussen
 
+== E-Mail Protokolle
+#table(
+  columns: (auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Protokoll*], [*Port*], [*Funktion*],
+  [SMTP], [25 (S #sym.arrow.l.r S), 587 (C #sym.arrow.r S+Auth), 465 (TLS)], [E-Mail senden],
+  [POP3], [110], [Mails herunterladen + lokal löschen],
+  [IMAP], [143], [Mails auf Server verwalten (synchronisiert)],
+)
+- SMTP-Befehle (TCP, textbasiert): `EHLO`, `MAIL FROM`, `RCPT TO`, `DATA`, `QUIT`
+
+#colbreak()
+
 == HTTP
-- Request/Reply-Protokoll (TCP Port 80)
-- Methoden: GET, POST, PUT, DELETE, HEAD
-- Status-Codes: 200 OK, 301 Moved, 404 Not Found, 500 Server Error
-- Zustandslos: jede Anfrage unabhängig; nicht-persistent (HTTP/1.0: neue TCP-Verbindung pro Anfrage) oder persistent (HTTP/1.1)
+- Request/Reply-Protokoll (TCP Port 80), HTTPS Port 443
+- Methoden: GET, POST, PUT, DELETE, HEAD, OPTIONS
+- Zustandslos: jede Anfrage unabhängig
+- Request-Format: `Methode Pfad HTTP/Version\r\n`, Header-Zeilen, Leerzeile, Body
+- Response-Format: `HTTP/Version Statuscode Text\r\n`, Header-Zeilen, Leerzeile, Body
+#table(
+  columns: (auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Version*], [*Merkmal*],
+  [HTTP/1.0], [neue TCP-Verbindung pro Anfrage (nicht-persistent)],
+  [HTTP/1.1], [persistente Verbindung (keep-alive), Pipelining],
+  [HTTP/2], [Multiplexing, Header-Kompression (HPACK)],
+)
+#table(
+  columns: (auto, auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*2xx*], [*3xx*], [*4xx*], [*5xx*], [*Bedeutung*],
+  [200 OK], [301 Moved Perm.], [400 Bad Request], [500 Server Error], [–],
+  [201 Created], [304 Not Modified], [401 Unauthorized], [–], [–],
+  [–], [–], [403 Forbidden], [–], [–],
+  [–], [–], [404 Not Found], [–], [–],
+)
 
 = IPv6
 
@@ -717,6 +881,8 @@
 - *MAC-Multicast:* `33:33:xx:xx:xx:xx` (IPv6-Multicast auf Ethernet)
 - *Anycast:* eine Adresse, nächster Knoten antwortet (kein eigener Adressbereich)
 - Kein Broadcast in IPv6
+
+#colbreak()
 
 == IPv6-Header (40 Byte fix)
 #table(
@@ -753,6 +919,7 @@
 )
 
 == NDP (Neighbor Discovery Protocol, ICMPv6)
+#text(size: 7.5pt)[
 #table(
   columns: (auto, auto, auto, auto),
   inset: 3pt,
@@ -764,6 +931,7 @@
   [Neighbor Advertisement (NA)], [136], [Unicast / alle Hosts], [Antwort auf NS mit MAC-Adresse],
   [Redirect], [137], [Unicast], [Router teilt bessere Route mit],
 )
+]
 
 === Router Solicitation / Advertisement Ablauf
 + Host sendet RS an `ff02::2` (alle Router) #sym.arrow.r ICMPv6 Typ 133
@@ -779,3 +947,58 @@
 - RS/RA-Austausch liefert globalen Präfix #sym.arrow.r Host hängt Interface Identifier an
 - DAD (Duplicate Address Detection): NS auf eigene Adresse #sym.arrow.r keine NA #sym.arrow.r Adresse nutzbar
 - Keine DHCPv6-Server nötig; DNS via RA (RDNSS-Option)
+
+#colbreak()
+
+= ASCII Tabelle
+#table(
+  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  fill: (col, row) => {
+    if row == 0 { luma(200) }
+    else {
+      let group = calc.floor(col / 3)
+      let base = (
+        rgb("#ffd9d9"),  // 0–31: Steuerzeichen (rot)
+        rgb("#fff9cc"),  // 32–63: Sonderzeichen + Ziffern (gelb)
+        rgb("#d9eeff"),  // 64–95: Grossbuchstaben (blau)
+        rgb("#d9ffd9"),  // 96–127: Kleinbuchstaben (grün)
+      ).at(group)
+      if calc.even(row) { base.lighten(25%) } else { base }
+    }
+  },
+  [*D*], [*H*], [*Z*], [*D*], [*H*], [*Z*], [*D*], [*H*], [*Z*], [*D*], [*H*], [*Z*],
+  [0],[00],[NUL],   [32],[20],[SP],   [64],[40],[\@],  [96],[60],[\`],
+  [1],[01],[SOH],   [33],[21],[!],    [65],[41],[A],   [97],[61],[a],
+  [2],[02],[STX],   [34],[22],["],    [66],[42],[B],   [98],[62],[b],
+  [3],[03],[ETX],   [35],[23],[\#],   [67],[43],[C],   [99],[63],[c],
+  [4],[04],[EOT],   [36],[24],[\$],   [68],[44],[D],   [100],[64],[d],
+  [5],[05],[ENQ],   [37],[25],[%],    [69],[45],[E],   [101],[65],[e],
+  [6],[06],[ACK],   [38],[26],[&],    [70],[46],[F],   [102],[66],[f],
+  [7],[07],[BEL],   [39],[27],['],    [71],[47],[G],   [103],[67],[g],
+  [8],[08],[BS],    [40],[28],[(],    [72],[48],[H],   [104],[68],[h],
+  [9],[09],[HT],    [41],[29],[)],    [73],[49],[I],   [105],[69],[i],
+  [10],[0A],[LF],   [42],[2A],[\*],   [74],[4A],[J],   [106],[6A],[j],
+  [11],[0B],[VT],   [43],[2B],[+],    [75],[4B],[K],   [107],[6B],[k],
+  [12],[0C],[FF],   [44],[2C],[,],    [76],[4C],[L],   [108],[6C],[l],
+  [13],[0D],[CR],   [45],[2D],[-],    [77],[4D],[M],   [109],[6D],[m],
+  [14],[0E],[SO],   [46],[2E],[.],    [78],[4E],[N],   [110],[6E],[n],
+  [15],[0F],[SI],   [47],[2F],[/],    [79],[4F],[O],   [111],[6F],[o],
+  [16],[10],[DLE],  [48],[30],[0],    [80],[50],[P],   [112],[70],[p],
+  [17],[11],[DC1],  [49],[31],[1],    [81],[51],[Q],   [113],[71],[q],
+  [18],[12],[DC2],  [50],[32],[2],    [82],[52],[R],   [114],[72],[r],
+  [19],[13],[DC3],  [51],[33],[3],    [83],[53],[S],   [115],[73],[s],
+  [20],[14],[DC4],  [52],[34],[4],    [84],[54],[T],   [116],[74],[t],
+  [21],[15],[NAK],  [53],[35],[5],    [85],[55],[U],   [117],[75],[u],
+  [22],[16],[SYN],  [54],[36],[6],    [86],[56],[V],   [118],[76],[v],
+  [23],[17],[ETB],  [55],[37],[7],    [87],[57],[W],   [119],[77],[w],
+  [24],[18],[CAN],  [56],[38],[8],    [88],[58],[X],   [120],[78],[x],
+  [25],[19],[EM],   [57],[39],[9],    [89],[59],[Y],   [121],[79],[y],
+  [26],[1A],[SUB],  [58],[3A],[:],    [90],[5A],[Z],   [122],[7A],[z],
+  [27],[1B],[ESC],  [59],[3B],[;],    [91],[5B],[\[],  [123],[7B],[\{],
+  [28],[1C],[FS],   [60],[3C],[<],    [92],[5C],[\\],  [124],[7C],[|],
+  [29],[1D],[GS],   [61],[3D],[=],    [93],[5D],[\]],  [125],[7D],[\}],
+  [30],[1E],[RS],   [62],[3E],[>],    [94],[5E],[^],   [126],[7E],[\~],
+  [31],[1F],[US],   [63],[3F],[?],    [95],[5F],[\_],  [127],[7F],[DEL],
+)
