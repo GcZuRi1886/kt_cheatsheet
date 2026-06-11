@@ -198,13 +198,31 @@
 - \*AMI: lange Nullfolgen unterbrechen Taktrückgewinnung #sym.arrow.r HDB3 als Erweiterung
 - HDB3: V-Bit = Regelverletzung (gleiche Polarität wie letzter Impuls); B00V wenn gerade Anzahl Einsen seit letzter Verletzung
 
-== Symbolrate und Kapazität
-- $M = 2^n$ (n = Bits/Symbol, M = Anzahl Symbole)
-- *Nyquist Rate (Symbolrate):* $f_s <= 2B$ [Baud], $B$ = Bandbreite in Hz
-- *Hartley (Bitrate):* $R ["bit/s"] <= 2B ["Hz"] dot "ld"(M) = 2B dot "ld"(1 + A/Delta V)$, $A$ [V] = Amplitude, $Delta V$ [V] = Rauschspannung
-- *Shannon-Hartley (Kanalkapazität):* $C ["bit/s"] = B ["Hz"] dot "ld"(1 + S/N)$, $S/N = 10^("SNR"/10)$, $"SNR"$ = Signal-Rausch-Verhältnis in dB
-
 #colbreak()
+
+== Symbolrate und Kapazität
+#table(
+  columns: (auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Bezeichnung*], [*Formel*], [*Bemerkung*],
+  [Nyquist\ (Symbolrate)],
+  [$f_s <= 2B$ #h(2pt) [Baud]],
+  [$B$ = Bandbreite [Hz]],
+  [Hartley\ (Bitrate)],
+  [$R <= 2B dot "n"$ #h(2pt) [bit/s]],
+  [ 
+    $M$ = Stufenzahl
+    
+    $n$ = $"ld"(M)$ [Bit/Symbol]
+  ],
+  [Hartley\ (mit Rauschen)],
+  [$R <= 2B dot "ld"(1 + A\/Delta V)$],
+  [$A$ = Signalamplitude, $Delta V$ = Rauschspannung [V]],
+  [Shannon-Hartley\ (Kanalkapazität)],
+  [$C = B dot "ld"(1 + S\/N)$ #h(2pt) [bit/s]],
+  [$S\/N = 10^("SNR"_"dB" \/ 10)$; theoret. Maximum],
+)
 
 = Data Link Layer
 
@@ -227,7 +245,7 @@
 
   Beispiel: 1 MByte bei 100 Mbit/s: $t = (8 dot 10^6) / (100 dot 10^6) = 0.08 "s"$; bei 1 Gbit/s: $0.008 "s"$
 
-- *Framerate:* $f_F ["frames/s"] = ("Brutto" ["bit/s"]) / N ["bit"]$, $N$ = Frame-Länge in Bit
+- *Framerate:* $f_F ["frames/s"] = ("Brutto" ["bit/s"]) / (N ["bit"])$, $N$ = Frame-Länge in Bit
 - Frame-Fehlerwahrscheinlichkeit: $1 - (1-p_e)^N approx N p_e$ für $p_e << 1$
 - Optimale Frame-Länge: $N_"opt" approx sqrt(H/p_e)$, $H$ = Header-Länge in Bit
 - Langer Frame #sym.arrow.r höhere Nettobitrate, aber höhere Fehlerwahrscheinlichkeit
@@ -255,6 +273,8 @@
   [5–11], [4], [9–15],
   [12–26], [5], [17–31],
 )
+
+#colbreak()
 
 == Fehlererkennung
 
@@ -309,6 +329,8 @@
 - *Systematischer Code:* Nutzdaten unverändert im Codewort (z.B. Parity, CRC, Hamming-Code)
 - *Nicht-systematischer Code:* Nutzdaten werden transformiert, nicht direkt erkennbar im Codewort
 
+#colbreak()
+
 = Network Layer
 
 == Verbindungsorientiert vs. Verbindungslos
@@ -323,8 +345,6 @@
   [Bandbreite], [reservierbar], [nicht reservierbar],
   [Ausfall], [Verbindung bricht ab], [dynamisches Rerouting möglich],
 )
-
-#colbreak()
 
 == MPLS (Multiprotocol Label Switching)
 - Verbindungsorientiertes Verfahren auf Layer 2.5 (zwischen L2 und L3)
@@ -437,6 +457,8 @@
 - Trunk-Ports: übertragen Frames mehrerer VLANs mit Tag
 - Access-Ports: nur ein VLAN, Tag wird entfernt. Untagged Frames werden VLAN 1 zugeordnet
 
+#colbreak()
+
 == Spanning Tree (STP / RSTP)
 - Verhindert Schleifen in redundant vermaschten Netzen
 - Bridge Identifier: Priorität (2 Byte) + MAC-Adresse (6 Byte)
@@ -453,8 +475,6 @@
   - Forwarding: Datenweiterleitung, lernt MAC-Adressen
 - RSTP: Umschalten in < 1 Sekunde (STP: bis 30 Sek.)
 - Alternativ: HSR/PRP (nahtlose Redundanz, 0 ms Unterbrechung)
-
-#colbreak()
 
 == Ethernet-Varianten
 #table(
@@ -483,6 +503,8 @@
 - Autonegotiation: Fast-Link Pulses (FLP) für Geschwindigkeit + Duplex
 - MDI/MDI-X: Kreuzung intern im Switch; moderne Geräte auto-crossover
 
+#colbreak()
+
 == WLAN (IEEE 802.11)
 - Verwendet *CSMA/CA* (Collision Avoidance) statt CD — Kollisionen nicht zuverlässig erkennbar
 - Vor dem Senden: zufällige Backoff-Zeit (DCF); nach freiem Kanal #sym.arrow.r senden
@@ -504,6 +526,37 @@
 - *BSS:* Basic Service Set (ein AP + Clients); *ESS:* mehrere APs mit gleichem SSID
 - 2.4 GHz: 13 Kanäle à 22 MHz, stark überlappend; überschneidungsfrei: 1, 6, 11
 
+== Subnet-Referenz (/1 – /32)
+#table(
+  columns: (auto, auto, auto, auto, auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [\*/\*], [*Hosts*], [\*/\*], [*Hosts*], [\*/\*], [*Hosts*], [\*/\*], [*Hosts*],
+  [/1],  [2 147 483 646], [/9],  [8 388 606],  [/17], [32 766],   [/25], [126],
+  [/2],  [1 073 741 822], [/10], [4 194 302],  [/18], [16 382],   [/26], [62],
+  [/3],  [536 870 910],   [/11], [2 097 150],  [/19], [8 190],    [/27], [30],
+  [/4],  [268 435 454],   [/12], [1 048 574],  [/20], [4 094],    [/28], [14],
+  [/5],  [134 217 726],   [/13], [524 286],    [/21], [2 046],    [/29], [6],
+  [/6],  [67 108 862],    [/14], [262 142],    [/22], [1 022],    [/30], [2],
+  [/7],  [33 554 430],    [/15], [131 070],    [/23], [510],      [/31], [2 (P2P)],
+  [/8],  [16 777 214],    [/16], [65 534],     [/24], [254],      [/32], [1 (Host)],
+)
+- Hosts = $2^(32-n) - 2$; Ausnahmen: /31 (RFC 3021, P2P-Links, 2 Hosts), /32 (einzelner Host)
+- Subnetzmaske letztes Oktet: $256 - 2^(32-n)$ für /25–/32 (z.B. /26: $256-64=192$)
+
+#table(
+  columns: (auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Präfix*], [*Maske (letztes Okt.)*], [*Schrittweite*], [*Hosts*],
+  [/24], [.0   (00000000)], [256], [254],
+  [/25], [.128 (10000000)], [128], [126],
+  [/26], [.192 (11000000)], [64],  [62],
+  [/27], [.224 (11100000)], [32],  [30],
+  [/28], [.240 (11110000)], [16],  [14],
+  [/29], [.248 (11111000)], [8],   [6],
+  [/30], [.252 (11111100)], [4],   [2],
+)
 #colbreak()
 
 = Internet Protokolle
@@ -542,13 +595,6 @@
   [D (1110...)], [224–239.x.x.x], [Multicast],
 )
 
-== Routing-Tabelle
-- Einträge: Netzadresse, Netzmaske, Ausgangsport, Gateway
-- Longest Match: längste passende Maske gewinnt
-- Default Route: 0.0.0.0/0 für alle unbekannten Ziele
-- Flaches Routing: alle Router kennen alle Ziele
-- Hierarchisches / Default Routing: nur lokale Subnetze + Default-Router
-
 == IP-Header (IPv4, 20 Byte fix + Optionen)
 #table(
   columns: (auto, auto, auto),
@@ -570,7 +616,30 @@
   [Options], [var.], [optional, wenn IHL > 5],
 )
 
+== Routing-Tabelle
+- Einträge: Netzadresse, Netzmaske, Ausgangsport, Gateway
+- Longest Match: längste passende Maske gewinnt
+- Default Route: 0.0.0.0/0 für alle unbekannten Ziele
+- Flaches Routing: alle Router kennen alle Ziele
+- Hierarchisches / Default Routing: nur lokale Subnetze + Default-Router
+
 #colbreak()
+
+=== Beispiel (Router mit 3 Interfaces)
+#table(
+  columns: (auto, auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Ziel-Netz*], [*Maske*], [*Gateway*], [*Interface*], [*Herkunft*],
+  [192.168.1.0], [/24], [–],           [eth0], [direkt (kein Gateway)],
+  [10.0.0.0],   [/8],  [–],           [eth1], [direkt],
+  [203.0.113.0],[/30], [–],           [eth2], [direkt],
+  [172.16.0.0], [/16], [10.0.0.2],   [eth1], [statisch],
+  [0.0.0.0],    [/0],  [203.0.113.2],[eth2], [Default],
+)
+// - Paket an 10.5.3.7: trifft /8 #sym.arrow.r Interface eth1, kein Gateway (direkt)
+// - Paket an 172.16.4.1: trifft /16 #sym.arrow.r via Gateway 10.0.0.2 auf eth1
+// - Paket an 8.8.8.8: kein spezifischer Eintrag #sym.arrow.r Default Route via 203.0.113.2
 
 === DSCP / QoS-Markierung (im ToS-Byte)
 #table(
@@ -591,8 +660,11 @@
 - Fragmentierung: wenn Paket grösser als MTU des nächsten Links
 - Fragmentierung durch Sender oder Router möglich
 - Fragment-Header: Identifikation (16 Bit), Flags (3 Bit), Fragment Offset (13 Bit)
+- IP-Header wird in jedem Fragment dupliziert, aber Total Length und Fragment Offset angepasst
 - Reassembly: am Ziel, anhand Identifikation + Fragment Offset
 - Path MTU Discovery: Sender sendet mit DF=1; bei Fragmentierungsbedarf #sym.arrow.r ICMP Fragmentation Needed + MTU des Links #sym.arrow.r Sender passt Paketgrösse an
+- Berechnung Fragmentgrösse: $L_"Fragment" = floor(("MTU" - 20) / 8) * 8 + 20$ (Daten müssen in 8-Byte-Einheiten passen)
+- Berechnung Fragment Offset: $"FO"_(x+1) = "FO"_x + (L_"Fragment" - 20) / 8$
 
 == ARP (Address Resolution Protocol)
 - Auflösung IP-Adresse #sym.arrow.r MAC-Adresse im selben Subnetz
@@ -692,22 +764,60 @@
 - Header: Source Port (16) | Dest Port (16) | Length (16) | Checksum (16)
 - Prüfsumme optional (0 = keine), über Pseudo-Header + Header + Daten
 - Anwendung: DNS, TFTP, DHCP, Audio/Video-Streaming, NTP
+- Fragmentierung: wie bei IP, aber jedes Fragment hat eigenen UDP-Header
 
 == TCP (Transmission Control Protocol)
 - Verbindungsorientiert, zuverlässig, geordnet, Vollduplex
 - Eigenschaften: Stream-Interface, adaptives Timeout, Sliding Window, 3-Way-Handshake
 
+=== Seq- und ACK-Nummern
+- *Seq:* Byte-Offset des *ersten* Nutzdaten-Bytes im Segment
+- *Ack:* nächstes *erwartetes* Byte der Gegenseite (= letzte Seq + Datenlänge)
+- SYN und FIN verbrauchen je 1 Sequenznummer (obwohl keine Nutzdaten)
+#table(
+  columns: (auto, auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Sender*], [*Empfänger*], [*Daten*], [*Seq*], [*Ack*],
+  [Client], [Server], [0 Byte (SYN)],     [1000], [–],
+  [Server], [Client], [0 Byte (SYN+ACK)], [3000], [1001],
+  [Client], [Server], [0 Byte (ACK)],     [1001], [3001],
+  [Client], [Server], [200 Byte],         [1001], [3001],
+  [Server], [Client], [0 Byte (ACK)],     [3001], [1201],
+  [Server], [Client], [150 Byte],         [3001], [1201],
+  [Client], [Server], [0 Byte (ACK)],     [1201], [3151],
+)
+- Seq startet nach Handshake bei ISN+1 (hier: Client 1001, Server 3001)
+- Ack = Seq der Gegenseite + Anzahl empfangener Bytes (SYN/FIN zählt als 1 Byte)
+
 === TCP 3-Way-Handshake (Verbindungsaufbau)
 + Client #sym.arrow.r Server: SYN (Seq=a)
 + Server #sym.arrow.r Client: SYN+ACK (Seq=b, Ack=a+1)
 + Client #sym.arrow.r Server: ACK (Ack=b+1)
-- States: CLOSED #sym.arrow.r SYN-SENT #sym.arrow.r ESTABLISHED (Client)
-- States: LISTEN #sym.arrow.r SYN-RECEIVED #sym.arrow.r ESTABLISHED (Server)
 
 === Verbindungsabbau (4-Weg)
 + Active: FIN #sym.arrow.r Passive: ACK #sym.arrow.r Passive: FIN #sym.arrow.r Active: ACK
 - TIME-WAIT: Active wartet 2 #sym.times MSL (#sym.approx 4 min) vor finalem CLOSED
 - Half-Closed: eine Richtung geschlossen, andere noch offen
+
+=== TCP-Zustände
+#table(
+  columns: (auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Zustand*], [*Seite*], [*Beschreibung*],
+  [CLOSED],       [beide],   [Keine Verbindung aktiv],
+  [LISTEN],       [Server],  [Wartet auf eingehende SYN],
+  [SYN-SENT],     [Client],  [SYN gesendet, wartet auf SYN+ACK],
+  [SYN-RECEIVED], [Server],  [SYN+ACK gesendet, wartet auf ACK],
+  [ESTABLISHED],  [beide],   [Verbindung offen, Datenaustausch möglich],
+  [FIN-WAIT-1],   [Active],  [FIN gesendet, wartet auf ACK],
+  [FIN-WAIT-2],   [Active],  [ACK erhalten, wartet auf FIN der Gegenseite],
+  [CLOSE-WAIT],   [Passive], [FIN erhalten + ACK gesendet; App muss noch schliessen],
+  [LAST-ACK],     [Passive], [FIN gesendet, wartet auf finales ACK],
+  [CLOSING],      [beide],   [Beide senden gleichzeitig FIN (seltener Fall)],
+  [TIME-WAIT],    [Active],  [Warte 2×MSL (~4 min) vor CLOSED; verhindert alte Segmente],
+)
 
 === Zuverlässigkeit / Retransmission
 - Timer startet beim Senden; bei Timeout #sym.arrow.r Segment wird wiederholt
@@ -715,14 +825,33 @@
 - Streuung: $"RTTVAR"_n ["s"] = (1-beta) "RTTVAR"_(n-1) + beta |"SRTT"_n - "RTT"_n|$, $beta = 0.25$
 - $"RTO" ["s"] = "SRTT" + 4 dot "RTTVAR"$
 
+#colbreak()
+
 === Sliding Window / Fluss-Steuerung
 - Fenster = Anzahl Bytes, die ohne ACK gesendet werden dürfen
 - Window Advertisement: Empfänger teilt verfügbaren Buffer mit
 - Zero Window: Sender muss warten, bis Empfänger positive Window-Grösse signalisiert
-- $a = T_"prop" / T_"frame"$ (Bandbreiten-Verzögerungs-Produkt normiert)
-- *Effizienz:* $R = cases(1 & "falls" W >= 1+2a, W/(1+2a) & "falls" W < 1+2a)$
-- Übertragungsrate: $"Throughput" = R dot "Bitrate" = (W dot L ["bit"]) / (2 T_"prop" + T_"frame")$
-- Sliding Window: deutlich höhere Auslastung bei grosser Propagation Delay
+#table(
+  columns: (auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Bezeichnung*], [*Formel*], [*Bemerkung*],
+  [Übertragungszeit],
+  [$T_"frame" = L / R$ #h(2pt) [s]],
+  [$L$ = Segmentgrösse [bit], $R$ = Bitrate [bit/s]],
+  [Ausbreitungsverzögerung],
+  [$T_"prop" = d / v$ #h(2pt) [s]],
+  [$d$ = Distanz [m], $v approx 2/3 c_0 = 2 dot 10^8$ m/s],
+  [Normiertes BDP],
+  [$a = T_"prop" / T_"frame"$],
+  [Bandbreiten-Verzögerungs-Produkt normiert],
+  [Effizienz],
+  [$R = cases(1 & W >= 1+2a, W/(1+2a) & W < 1+2a)$],
+  [$W$ = Fenstergrösse [Frames]],
+  [Durchsatz],
+  [$"TP" = R dot "Bitrate"= (W dot L) / (2T_"prop" + T_"frame")$],
+  [TP in [bit/s]],
+)
 
 === Stop-and-Wait
 - Sender sendet ein Segment, wartet auf ACK
@@ -743,7 +872,6 @@
   [3 #sym.times dup. ACK], [ssthresh], [cwnd/2], [Congestion Avoidance],
 )
 
-#colbreak()
 
 === TCP-Header (20 Byte fix + Optionen)
 #table(
@@ -764,6 +892,8 @@
   [Options], [var.], [z.B. MSS, Window Scale, SACK, Timestamps],
 )
 - *Flags:* SYN = Verbindungsaufbau, ACK = Quittung, FIN = Verbindungsabbau, RST = Abbruch, PSH = sofort weiterleiten, URG = dringlich
+
+#colbreak()
 
 == TLS (Transport Layer Security)
 - Sicherungsschicht über TCP (zwischen Transport- und Anwendungsschicht)
@@ -824,6 +954,8 @@
 - Beispiel: `Man` (3 Byte) #sym.arrow.r `TWFu` (4 Zeichen)
 - Verwendung: `Content-Transfer-Encoding: base64` in E-Mail; `data:`-URLs im Browser; HTTP Basic Auth (`user:pass` base64-kodiert im `Authorization`-Header)
 
+#colbreak()
+
 === Quoted-Printable – Text mit Sonderzeichen übertragen
 - Für Text mit überwiegend ASCII-Inhalt und wenigen Sonderzeichen (z.B. Umlaute in E-Mails)
 - Druckbare ASCII-Zeichen (0x21–0x7E, ausser `=`) bleiben unverändert; Leerzeichen und Tab erlaubt
@@ -872,8 +1004,6 @@
 - Ablauf: DISCOVER #sym.arrow.r OFFER #sym.arrow.r REQUEST #sym.arrow.r ACK
 - Liefert: IP-Adresse, Subnetzmaske, Default-Gateway, DNS-Server
 
-#colbreak()
-
 == NAT (Network Address Translation)
 - Basic NAT: 1:1-Umsetzung privater auf öffentliche Adressen
 - NAPT (Port-Mapping): mehrere private Hosts über eine öffentliche Adresse
@@ -890,6 +1020,8 @@
   [IMAP], [143], [Mails auf Server verwalten (synchronisiert)],
 )
 - SMTP-Befehle (TCP, textbasiert): `EHLO`, `MAIL FROM`, `RCPT TO`, `DATA`, `QUIT`
+
+#colbreak()
 
 == HTTP
 - Request/Reply-Protokoll (TCP Port 80), HTTPS Port 443
@@ -1060,40 +1192,6 @@
   [31],[1F],[US],   [63],[3F],[?],    [95],[5F],[\_],  [127],[7F],[DEL],
 )
 
-= Subnet-Referenz (/1 – /32)
-#table(
-  columns: (auto, auto, auto, auto, auto, auto, auto, auto),
-  inset: 3pt,
-  stroke: 0.5pt,
-  [\*/\*], [*Hosts*], [\*/\*], [*Hosts*], [\*/\*], [*Hosts*], [\*/\*], [*Hosts*],
-  [/1],  [2 147 483 646], [/9],  [8 388 606],  [/17], [32 766],   [/25], [126],
-  [/2],  [1 073 741 822], [/10], [4 194 302],  [/18], [16 382],   [/26], [62],
-  [/3],  [536 870 910],   [/11], [2 097 150],  [/19], [8 190],    [/27], [30],
-  [/4],  [268 435 454],   [/12], [1 048 574],  [/20], [4 094],    [/28], [14],
-  [/5],  [134 217 726],   [/13], [524 286],    [/21], [2 046],    [/29], [6],
-  [/6],  [67 108 862],    [/14], [262 142],    [/22], [1 022],    [/30], [2],
-  [/7],  [33 554 430],    [/15], [131 070],    [/23], [510],      [/31], [2 (P2P)],
-  [/8],  [16 777 214],    [/16], [65 534],     [/24], [254],      [/32], [1 (Host)],
-)
-- Hosts = $2^(32-n) - 2$; Ausnahmen: /31 (RFC 3021, P2P-Links, 2 Hosts), /32 (einzelner Host)
-- Subnetzmaske letztes Oktet: $256 - 2^(32-n)$ für /25–/32 (z.B. /26: $256-64=192$)
-
-#colbreak()
-
-#table(
-  columns: (auto, auto, auto, auto),
-  inset: 3pt,
-  stroke: 0.5pt,
-  [*Präfix*], [*Maske (letztes Okt.)*], [*Schrittweite*], [*Hosts*],
-  [/24], [.0   (00000000)], [256], [254],
-  [/25], [.128 (10000000)], [128], [126],
-  [/26], [.192 (11000000)], [64],  [62],
-  [/27], [.224 (11100000)], [32],  [30],
-  [/28], [.240 (11110000)], [16],  [14],
-  [/29], [.248 (11111000)], [8],   [6],
-  [/30], [.252 (11111100)], [4],   [2],
-)
-
 = CRC-Generatorpolynome
 #table(
   columns: (auto, auto, auto, auto, auto),
@@ -1106,7 +1204,30 @@
   [CRC-32 (IEEE 802.3)], [32], [0x04C11DB7],  [4], [Ethernet FCS, ZIP, PNG],
   [CRC-32C (Castagnoli)],[32], [0x1EDC6F41],  [6], [iSCSI, SCTP, TCP Opt.],
 )
-- HD = Hamming-Distanz: maximale Anzahl erkennbarer Bitfehler = HD − 1
 - CRC-32 (Ethernet): erkennt alle Burst-Fehler ≤ 32 Bit, alle 1- und 2-Bit-Fehler
 - *Darstellung:* normale Form (MSB zuerst, führendes 1-Bit weggelassen)
-- Beispiel CRC-16-CCITT: $G(x) = x^{16} + x^{12} + x^5 + 1$ #sym.arrow.r 0x1021
+
+= SI-Präfixe
+#table(
+  columns: (auto, auto, auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Präfix*], [*Symbol*], [*Potenz*],
+  [*Präfix*], [*Symbol*], [*Potenz*],
+  [Tera],  [T], [$10^(12)$], 
+  [Giga],  [G], [$10^9$],
+  [Mega],  [M], [$10^6$],
+  [Kilo],  [k], [$10^3$],
+  [Milli], [m], [$10^(-3)$],
+  [Mikro], [µ], [$10^(-6)$],
+  [Nano],  [n], [$10^(-9)$],
+  [Piko],  [p], [$10^(-12)$],
+)
+
+= Twisted Pair Kabel
+#image("assets/twisted-pair.png")
+
+- *Y-Achse oben — NEXT (Near-End CrossTalk) [dB]:* Übersprechdämpfung zwischen benachbarten Aderpaaren; *höher = besser* (weniger Störeinkopplung). Fällt mit steigender Frequenz.
+- *Y-Achse unten — Insertion Loss (dB/100 m):* Signaldämpfung pro 100 m; *niedriger = besser*. Steigt mit steigender Frequenz (Skin-Effekt).
+- Ein gutes Kabel hat bei der Nutzfrequenz hohen NEXT *und* niedrigen Insertion Loss.
+- Cat 7 hält NEXT bis ~600 MHz konstant hoch (Schirmung aller Paare), während Cat 3 bereits ab ~10 MHz stark abfällt.
