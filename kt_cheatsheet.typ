@@ -41,17 +41,17 @@
 == Schichtenmodell (7 Schichten)
 
 #table(
-  columns: (auto, auto, auto),
+  columns: (auto, auto, auto, auto),
   inset: 3pt,
   stroke: 0.5pt,
-  [*Nr.*], [*Name*], [*Funktion*],
-  [7], [Application], [Anwendungsprotokolle (HTTP, FTP, SMTP, DNS)],
-  [6], [Presentation], [Datendarstellung, Kodierung, Verschlüsselung],
-  [5], [Session], [Sitzungsauf- und -abbau],
-  [4], [Transport], [Ende-zu-Ende: TCP (verbindungsorientiert), UDP (verbindungslos)],
-  [3], [Network], [Routing, IP-Adressierung, Datagramme],
-  [2], [Data Link], [Framing, Fehlererkennung, MAC-Adressierung, Medienzugriff],
-  [1], [Physical], [Bitübertragung, elektr./opt. Eigenschaften, Codierung],
+  [*Nr.*], [*Name*], [*Funktion*], [*Protokolle / Beispiele*],
+  [7], [Application], [Anwendungsdienste für den Nutzer], [HTTP(S), FTP, SMTP, DNS, DHCP, SSH, SNMP, NTP, Telnet],
+  [6], [Presentation], [Datendarstellung, Kodierung, Verschlüsselung], [TLS/SSL, MIME, Base64, ASCII, JPEG, MPEG],
+  [5], [Session], [Sitzungsauf- und -abbau, Synchronisation], [NetBIOS, RPC, PPTP, L2TP, SIP (teilw.)],
+  [4], [Transport], [Ende-zu-Ende-Übertragung, Fehler-/Flusskontrolle], [TCP, UDP, SCTP],
+  [3], [Network], [Routing, logische Adressierung, Fragmentierung], [IPv4, IPv6, ICMP, OSPF, BGP, MPLS],
+  [2], [Data Link], [Framing, Fehlererkennung, MAC-Adressierung, Medienzugriff], [Ethernet (802.3), WLAN (802.11), PPP, STP, ARP],
+  [1], [Physical], [Bitübertragung, elektr./opt. Eigenschaften, Leitungscodes], [RS-232, USB, DSL, 10BASE-T, 100BASE-TX, OM/OS Fiber],
 )
 
 - *Kapselung:* Jede Schicht fügt Header (und ggf. Trailer) hinzu #sym.arrow.r Babuschka-Prinzip
@@ -660,20 +660,7 @@
 - *SPF:* Dijkstra-Algorithmus berechnet kürzeste Pfade aus LSDB
 
 == Subnetz-Rechnung
-- Präfixlänge: direkt als /n angegeben oder aus Subnetzmaske: Anzahl 1-Bits zählen (z.B. 255.255.255.192 = 26 Einsen #sym.arrow.r /26)
-#table(
-  columns: (auto, auto, auto, auto),
-  inset: 3pt,
-  stroke: 0.5pt,
-  [*Maske (letztes Oktet)*], [*Präfix*], [*h*], [*Hosts*],
-  [.0 (00000000)], [/24], [8], [254],
-  [.128 (10000000)], [/25], [7], [126],
-  [.192 (11000000)], [/26], [6], [62],
-  [.224 (11100000)], [/27], [5], [30],
-  [.240 (11110000)], [/28], [4], [14],
-  [.248 (11111000)], [/29], [3], [6],
-  [.252 (11111100)], [/30], [2], [2],
-)
+- Präfixlänge: direkt als /n oder aus Maske: Anzahl 1-Bits (z.B. 255.255.255.192 = 26 Einsen #sym.arrow.r /26)
 - *Netz-Bits (n):* durch Klasse (A=/8, B=/16, C=/24)
 - *Subnetz-Bits (s):* Präfixlänge − n
 - *Host-Bits (h):* $32 - "Präfixlänge"$
@@ -1072,3 +1059,54 @@
   [30],[1E],[RS],   [62],[3E],[>],    [94],[5E],[^],   [126],[7E],[\~],
   [31],[1F],[US],   [63],[3F],[?],    [95],[5F],[\_],  [127],[7F],[DEL],
 )
+
+= Subnet-Referenz (/1 – /32)
+#table(
+  columns: (auto, auto, auto, auto, auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [\*/\*], [*Hosts*], [\*/\*], [*Hosts*], [\*/\*], [*Hosts*], [\*/\*], [*Hosts*],
+  [/1],  [2 147 483 646], [/9],  [8 388 606],  [/17], [32 766],   [/25], [126],
+  [/2],  [1 073 741 822], [/10], [4 194 302],  [/18], [16 382],   [/26], [62],
+  [/3],  [536 870 910],   [/11], [2 097 150],  [/19], [8 190],    [/27], [30],
+  [/4],  [268 435 454],   [/12], [1 048 574],  [/20], [4 094],    [/28], [14],
+  [/5],  [134 217 726],   [/13], [524 286],    [/21], [2 046],    [/29], [6],
+  [/6],  [67 108 862],    [/14], [262 142],    [/22], [1 022],    [/30], [2],
+  [/7],  [33 554 430],    [/15], [131 070],    [/23], [510],      [/31], [2 (P2P)],
+  [/8],  [16 777 214],    [/16], [65 534],     [/24], [254],      [/32], [1 (Host)],
+)
+- Hosts = $2^(32-n) - 2$; Ausnahmen: /31 (RFC 3021, P2P-Links, 2 Hosts), /32 (einzelner Host)
+- Subnetzmaske letztes Oktet: $256 - 2^(32-n)$ für /25–/32 (z.B. /26: $256-64=192$)
+
+#colbreak()
+
+#table(
+  columns: (auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Präfix*], [*Maske (letztes Okt.)*], [*Schrittweite*], [*Hosts*],
+  [/24], [.0   (00000000)], [256], [254],
+  [/25], [.128 (10000000)], [128], [126],
+  [/26], [.192 (11000000)], [64],  [62],
+  [/27], [.224 (11100000)], [32],  [30],
+  [/28], [.240 (11110000)], [16],  [14],
+  [/29], [.248 (11111000)], [8],   [6],
+  [/30], [.252 (11111100)], [4],   [2],
+)
+
+= CRC-Generatorpolynome
+#table(
+  columns: (auto, auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Name*], [*Grad*], [*Polynom (hex)*], [*HD*], [*Verwendung*],
+  [CRC-8 / ATM HEC],     [8],  [0x07],       [4], [ATM, DVB],
+  [CRC-16-IBM],          [16], [0x8005],      [4], [USB, Modbus],
+  [CRC-16-CCITT],        [16], [0x1021],      [4], [HDLC, X.25, Bluetooth],
+  [CRC-32 (IEEE 802.3)], [32], [0x04C11DB7],  [4], [Ethernet FCS, ZIP, PNG],
+  [CRC-32C (Castagnoli)],[32], [0x1EDC6F41],  [6], [iSCSI, SCTP, TCP Opt.],
+)
+- HD = Hamming-Distanz: maximale Anzahl erkennbarer Bitfehler = HD − 1
+- CRC-32 (Ethernet): erkennt alle Burst-Fehler ≤ 32 Bit, alle 1- und 2-Bit-Fehler
+- *Darstellung:* normale Form (MSB zuerst, führendes 1-Bit weggelassen)
+- Beispiel CRC-16-CCITT: $G(x) = x^{16} + x^{12} + x^5 + 1$ #sym.arrow.r 0x1021
