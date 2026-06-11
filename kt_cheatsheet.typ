@@ -239,6 +239,23 @@
 - Korrigierbare Fehler: $k <= (h-1)/2$
 - Zusammenhang: $k + e = h - 1$ mit $k <= (h-1)/2$
 
+=== Hamming-Code (Konstruktion)
+- *r* Prüfbits, *m* Datenbits: Bedingung $2^r >= m + r + 1$
+- Prüfbits an Positionen $2^0, 2^1, 2^2, dots$ (Potenzen von 2); Datenbits füllen restliche Positionen
+- Prüfbit $p_i$ deckt alle Positionen ab, bei denen Bit $i$ im Binärwert der Position gesetzt ist
+- Bei Fehler: XOR aller fehlerhaften Prüfbits ergibt Fehlerposition (*Syndrom*)
+- *SECDED:* zusätzlicher Gesamtparity-Bit #sym.arrow.r $h=4$ (1 Bit korrigierbar, 2 erkennbar)
+#table(
+  columns: (auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*m (Datenbits)*], [*r (Prüfbits)*], [*n = m+r*],
+  [1], [2], [3],
+  [2–4], [3], [5–7],
+  [5–11], [4], [9–15],
+  [12–26], [5], [17–31],
+)
+
 == Fehlererkennung
 
 === Parity
@@ -265,8 +282,6 @@
 - Fehler = Addition eines Fehlerpolynoms (mod 2)
 - Fehler erkannt, wenn Fehlerpolynom nicht durch Generatorpolynom teilbar ist
 - Gute Generatorpolynome erkennen alle Fehler bis zur Hamming-Distanz des Codes
-
-#colbreak()
 
 == ARQ (Backward Error Correction)
 - Empfänger sendet Quittung (ACK) bei korrektem Frame
@@ -309,6 +324,25 @@
   [Ausfall], [Verbindung bricht ab], [dynamisches Rerouting möglich],
 )
 
+#colbreak()
+
+== MPLS (Multiprotocol Label Switching)
+- Verbindungsorientiertes Verfahren auf Layer 2.5 (zwischen L2 und L3)
+- *Label:* 20-Bit-ID; definiert Forwarding-Pfad (LSP) ohne IP-Lookup im Kern
+- *LER (Label Edge Router):* Rand-Router; Push (Eingang) / Pop (Ausgang) von Labels
+- *LSR (Label Switch Router):* Kern-Router; Swap (Austausch) von Labels
+#table(
+  columns: (auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Operation*], [*Gerät*], [*Aktion*],
+  [Push], [LER (Eingang)], [Label auf Stack legen],
+  [Swap], [LSR], [Label ersetzen],
+  [Pop], [LER (Ausgang)], [Label entfernen],
+)
+- Label-Stack: 20 Bit Label + 3 Bit TC (QoS/EXP) + 1 Bit S (Bottom-of-Stack) + 8 Bit TTL
+- Vorteile: Traffic Engineering, QoS-Garantien, L2/L3 VPN, schnelles Forwarding
+
 = LAN und Switched LAN
 
 == Topologien
@@ -328,8 +362,6 @@
 - Bei Kollision: Abbruch + zufällige Wartezeit (Backoff) #sym.arrow.r erneuter Versuch
 - Minimale Frame-Grösse abhängig von Kollisionsdomäne und Bitrate
 - *IEEE 802.3* definiert Ethernet-Standards
-
-#colbreak()
 
 == Ethernet Frame
 #table(
@@ -422,6 +454,8 @@
 - RSTP: Umschalten in < 1 Sekunde (STP: bis 30 Sek.)
 - Alternativ: HSR/PRP (nahtlose Redundanz, 0 ms Unterbrechung)
 
+#colbreak()
+
 == Ethernet-Varianten
 #table(
   columns: (auto, auto, auto, auto),
@@ -448,6 +482,27 @@
 - *Jumbo Frames:* optionale Erweiterung auf bis zu 9000 Byte; muss auf allen Geräten im Pfad aktiviert sein (nicht standardisiert)
 - Autonegotiation: Fast-Link Pulses (FLP) für Geschwindigkeit + Duplex
 - MDI/MDI-X: Kreuzung intern im Switch; moderne Geräte auto-crossover
+
+== WLAN (IEEE 802.11)
+- Verwendet *CSMA/CA* (Collision Avoidance) statt CD — Kollisionen nicht zuverlässig erkennbar
+- Vor dem Senden: zufällige Backoff-Zeit (DCF); nach freiem Kanal #sym.arrow.r senden
+- Jeder Frame wird quittiert (ACK); kein ACK #sym.arrow.r Wiederholung
+- *RTS/CTS (optional):* reduziert Hidden-Node-Problem (zwei Clients hören sich nicht)
+#table(
+  columns: (auto, auto, auto, auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Standard*], [*Freq.*], [*Max. Rate*], [*Modulation*], [*Anmerkung*],
+  [802.11b], [2.4 GHz], [11 Mbit/s], [DSSS], [–],
+  [802.11a], [5 GHz], [54 Mbit/s], [OFDM], [–],
+  [802.11g], [2.4 GHz], [54 Mbit/s], [OFDM], [–],
+  [802.11n\ (Wi-Fi 4)], [2.4/5 GHz], [600 Mbit/s], [OFDM\ MIMO], [–],
+  [802.11ac\ (Wi-Fi 5)], [5 GHz], [6.9 Gbit/s], [OFDM\ MU-MIMO], [–],
+  [802.11ax\ (Wi-Fi 6)], [2.4/5/6 GHz], [9.6 Gbit/s], [OFDMA\ MU-MIMO], [–],
+)
+- *SSID:* Netzwerkname (bis 32 Zeichen); *BSSID:* MAC-Adresse des Access Points
+- *BSS:* Basic Service Set (ein AP + Clients); *ESS:* mehrere APs mit gleichem SSID
+- 2.4 GHz: 13 Kanäle à 22 MHz, stark überlappend; überschneidungsfrei: 1, 6, 11
 
 #colbreak()
 
@@ -677,8 +732,9 @@
 - Fenster = Anzahl Bytes, die ohne ACK gesendet werden dürfen
 - Window Advertisement: Empfänger teilt verfügbaren Buffer mit
 - Zero Window: Sender muss warten, bis Empfänger positive Window-Grösse signalisiert
-- Effizienz: $R = (W ["Frames"] dot T_"frame" ["s"]) / (2 T_"prop" ["s"] + T_"frame" ["s"] + T_"ack" ["s"])$, $R$ dimensionslos (0–1)
-- Übertragungsrate: $"Throughput" ["bit/s"] = R dot "Bitrate" ["bit/s"] = (W dot L) / (2 T_"prop" + T_"frame" + T_"ack")$, $L$ = Segmentgrösse [bit]
+- $a = T_"prop" / T_"frame"$ (Bandbreiten-Verzögerungs-Produkt normiert)
+- *Effizienz:* $R = cases(1 & "falls" W >= 1+2a, W/(1+2a) & "falls" W < 1+2a)$
+- Übertragungsrate: $"Throughput" = R dot "Bitrate" = (W dot L ["bit"]) / (2 T_"prop" + T_"frame")$
 - Sliding Window: deutlich höhere Auslastung bei grosser Propagation Delay
 
 === Stop-and-Wait
@@ -722,6 +778,24 @@
 )
 - *Flags:* SYN = Verbindungsaufbau, ACK = Quittung, FIN = Verbindungsabbau, RST = Abbruch, PSH = sofort weiterleiten, URG = dringlich
 
+== TLS (Transport Layer Security)
+- Sicherungsschicht über TCP (zwischen Transport- und Anwendungsschicht)
+- *Vertraulichkeit:* symmetrische Verschlüsselung (AES-GCM, ChaCha20-Poly1305)
+- *Integrität:* AEAD / HMAC; *Authentizität:* X.509-Zertifikate (RSA, ECDSA)
+- *TLS-Handshake:* ClientHello #sym.arrow.r ServerHello + Zertifikat #sym.arrow.r Key Exchange #sym.arrow.r Finished
+- TLS 1.3: 1-RTT-Handshake, Forward Secrecy immer erzwungen (ECDHE)
+#table(
+  columns: (auto, auto),
+  inset: 3pt,
+  stroke: 0.5pt,
+  [*Protokoll*], [*Port (TLS)*],
+  [HTTPS], [443],
+  [SMTPS], [465],
+  [IMAPS], [993],
+  [POP3S], [995],
+  [FTPS], [990],
+)
+
 == Port-Nummern
 #table(
   columns: (auto, auto, auto),
@@ -762,8 +836,6 @@
 - Overhead: $4/3 approx 33%$ mehr Daten; Padding mit `=` auf Vielfaches von 4 Zeichen
 - Beispiel: `Man` (3 Byte) #sym.arrow.r `TWFu` (4 Zeichen)
 - Verwendung: `Content-Transfer-Encoding: base64` in E-Mail; `data:`-URLs im Browser; HTTP Basic Auth (`user:pass` base64-kodiert im `Authorization`-Header)
-
-#colbreak()
 
 === Quoted-Printable – Text mit Sonderzeichen übertragen
 - Für Text mit überwiegend ASCII-Inhalt und wenigen Sonderzeichen (z.B. Umlaute in E-Mails)
@@ -813,6 +885,8 @@
 - Ablauf: DISCOVER #sym.arrow.r OFFER #sym.arrow.r REQUEST #sym.arrow.r ACK
 - Liefert: IP-Adresse, Subnetzmaske, Default-Gateway, DNS-Server
 
+#colbreak()
+
 == NAT (Network Address Translation)
 - Basic NAT: 1:1-Umsetzung privater auf öffentliche Adressen
 - NAPT (Port-Mapping): mehrere private Hosts über eine öffentliche Adresse
@@ -830,8 +904,6 @@
 )
 - SMTP-Befehle (TCP, textbasiert): `EHLO`, `MAIL FROM`, `RCPT TO`, `DATA`, `QUIT`
 
-#colbreak()
-
 == HTTP
 - Request/Reply-Protokoll (TCP Port 80), HTTPS Port 443
 - Methoden: GET, POST, PUT, DELETE, HEAD, OPTIONS
@@ -848,14 +920,12 @@
   [HTTP/2], [Multiplexing, Header-Kompression (HPACK)],
 )
 #table(
-  columns: (auto, auto, auto, auto, auto),
+  columns: (auto, auto, auto, auto),
   inset: 3pt,
   stroke: 0.5pt,
-  [*2xx*], [*3xx*], [*4xx*], [*5xx*], [*Bedeutung*],
-  [200 OK], [301 Moved Perm.], [400 Bad Request], [500 Server Error], [–],
-  [201 Created], [304 Not Modified], [401 Unauthorized], [–], [–],
-  [–], [–], [403 Forbidden], [–], [–],
-  [–], [–], [404 Not Found], [–], [–],
+  [*2xx*], [*3xx*], [*4xx*], [*5xx*],
+  [200 OK], [301 Moved Perm.], [400 Bad Request], [500 Server Error],
+  [201 Created], [304 Not Modified], [401 Unauthorized], [–],
 )
 
 = IPv6
